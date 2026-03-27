@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:Arial;padding:20px">
+
+<script>
+if(localStorage.getItem("admin") !== "true"){
+  window.location = "login.html";
+}
+</script>
+
+<h2>🍔 Admin Panel</h2>
+
+<input id="title" placeholder="Title"><br><br>
+<textarea id="ingredients" placeholder="Ingredients"></textarea><br><br>
+<textarea id="instructions" placeholder="Instructions"></textarea><br><br>
+<input type="file" id="file"><br><br>
+
+<button onclick="addRecipe()">Add Recipe</button>
+
+<h2>📦 Recipes</h2>
+<div id="recipes"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCWlBAPEZdneM77RJmM3TRJ4aknNvXCyLo",
+  authDomain: "foodipediachef.firebaseapp.com",
+  projectId: "foodipediachef",
+  appId: "1:502630585546:web:fbb203de22555ac2f75033"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.addRecipe = async function () {
+
+  const file = document.getElementById("file").files[0];
+
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", "Foodipedia");
+
+  const res = await fetch("https://api.cloudinary.com/v1_1/du8rwvxcd/image/upload", {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await res.json();
+
+  await addDoc(collection(db, "recipes"), {
+    title: title.value,
+    ingredients: ingredients.value,
+    instructions: instructions.value,
+    image: data.secure_url
+  });
+
+  alert("Added 🔥");
+  loadRecipes();
+};
+
+async function loadRecipes() {
+  const snapshot = await getDocs(collection(db, "recipes"));
+  const container = document.getElementById("recipes");
+
+  container.innerHTML = "";
+
+  snapshot.forEach(docSnap => {
+    const r = docSnap.data();
+    const id = docSnap.id;
+
+    container.innerHTML += `
+      <div style="background:#eee;padding:10px;margin:10px">
+        <img src="${r.image}" width="150"><br>
+        <b>${r.title}</b><br>
+        <button onclick="deleteRecipe('${id}')">Delete</button>
+      </div>
+    `;
+  });
+}
+
+window.deleteRecipe = async function(id){
+  await deleteDoc(doc(db, "recipes", id));
+  loadRecipes();
+};
+
+loadRecipes();
+</script>
+
+</body>
+</html>

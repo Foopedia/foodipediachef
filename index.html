@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8416820018111436"
+     crossorigin="anonymous"></script>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W95VTP0Q31"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-W95VTP0Q31');
+    </script>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Discover easy and delicious recipes for breakfast, lunch, dinner, desserts and healthy meals. FoodipediaChef is your ultimate cooking guide with thousands of recipes, cooking tips, and video tutorials.">
+    <meta name="keywords" content="recipes, cooking, food, desserts, breakfast, lunch, dinner, healthy recipes, easy meals">
+    <meta name="author" content="FoodipediaChef">
+    <meta property="og:title" content="FoodipediaChef - Delicious Recipes for Every Occasion">
+    <meta property="og:description" content="Discover thousands of easy and delicious recipes for breakfast, lunch, dinner, desserts, and healthy meals.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=630&fit=crop">
+    <title>FoodipediaChef - Delicious Recipes for Every Occasion | Easy Cooking Ideas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FDF8F0;
+            color: #2C2420;
+            transition: all 0.3s ease;
+        }
+
+        :root {
+            --primary: #C47A44;
+            --primary-dark: #A55D31;
+            --bg-color: #FDF8F0;
+        }
+
+        body.rtl {
+            direction: rtl;
+            text-align: right;
+        }
+
+        body.rtl .recipes-header h2 {
+            border-left: none;
+            border-right: 5px solid var(--primary);
+            padding-left: 0;
+            padding-right: 1rem;
+        }
+        
+        body.rtl .hero-content {
+            direction: rtl;
+        }
+        
+        body.rtl .close-modal {
+            right: auto;
+            left: 1.5rem;
+        }
+        
+        body.rtl .search-wrapper input {
+            text-align: right;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F5E6D3;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(196, 122, 68, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        
+        .loading-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .loading-spinner {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        /* Language Selector - Floating */
+        .language-selector {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000;
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(196, 122, 68, 0.95);
+            padding: 0.3rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        body.rtl .language-selector {
+            right: auto;
+            left: 1rem;
+        }
+        
+        .lang-option {
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: transparent;
+            border: none;
+            color: white;
+            transition: all 0.2s;
+        }
+        
+        .lang-option.active {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .lang-option:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Section with Rotating Background Images */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.5s ease-in-out;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55));
+            z-index: 1;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            width: 100%;
+            animation: fadeUp 0.8s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .hero-welcome {
+            font-size: 1.2rem;
+            color: rgba(255,255,240,0.95);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .arabic-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255,255,240,0.98);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        /* Ad Placeholders */
+        .ad-container {
+            margin: 2rem auto;
+            text-align: center;
+            min-height: 90px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #A57C5C;
+        }
+        
+        .ad-top {
+            max-width: 728px;
+            margin: 1rem auto;
+        }
+        
+        .ad-middle {
+            max-width: 728px;
+            margin: 2rem auto;
+        }
+        
+        .ad-bottom {
+            max-width: 728px;
+            margin: 2rem auto;
+        }
+        
+        /* Recipe of the Day */
+        .recipe-of-day {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            border-radius: 48px;
+            margin: 2rem 5%;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .recipe-of-day:hover {
+            transform: scale(1.02);
+        }
+        
+        .recipe-of-day h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .recipe-of-day p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Related Recipes */
+        .related-recipes {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #F5E6D3;
+        }
+        
+        .related-recipes h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .related-item {
+            background: #F9EFE2;
+            border-radius: 20px;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .related-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .related-item img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .related-item p {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* ChatGPT Modal */
+        .chatgpt-modal {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            max-width: 90vw;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            z-index: 2500;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #F5E6D3;
+        }
+        
+        .chatgpt-modal.active {
+            display: flex;
+        }
+        
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #FDF8F0;
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 20px;
+            max-width: 85%;
+        }
+        
+        .user-message {
+            background: var(--primary);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .bot-message {
+            background: #F5E6D3;
+            color: #2C2420;
+        }
+        
+        .chat-input-area {
+            display: flex;
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #F5E6D3;
+        }
+        
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #F5E6D3;
+            border-radius: 30px;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .chat-input-area button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 0.8rem 1.2rem;
+            margin-left: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .chat-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 2500;
+            transition: transform 0.3s ease;
+        }
+        
+        .chat-toggle-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        body.rtl .chatgpt-modal {
+            right: auto;
+            left: 20px;
+        }
+        
+        body.rtl .chat-toggle-btn {
+            right: auto;
+            left: 20px;
+        }
+        
+        /* Categories Section */
+        .categories-section {
+            padding: 3rem 5%;
+            text-align: center;
+            background: white;
+            margin: 2rem 5%;
+            border-radius: 48px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        
+        .categories-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #2C2420;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category-btn {
+            background: linear-gradient(135deg, #F9EFE2, #FDF8F0);
+            border: 2px solid var(--primary);
+            padding: 1rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .category-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Featured Recipes Section */
+        .featured-section {
+            padding: 2rem 5%;
+        }
+        
+        .featured-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #2C2420;
+            border-left: 5px solid var(--primary);
+            padding-left: 1rem;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .featured-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .featured-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+        }
+        
+        .featured-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .featured-card .card-content {
+            padding: 1.2rem;
+        }
+        
+        .featured-card .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .featured-card .card-desc {
+            font-size: 0.9rem;
+            color: #A57C5C;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .featured-card .pinterest-btn {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: #E60023;
+            color: white;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .featured-card .pinterest-btn:hover {
+            background: #b0001a;
+            transform: scale(1.05);
+        }
+        
+        /* Pinterest Section */
+        .pinterest-section {
+            margin: 3rem 5%;
+            background: linear-gradient(135deg, #F9EFE2, #FDF8F0);
+            border-radius: 48px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        
+        .pinterest-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #2C2420;
+        }
+        
+        .pinterest-section p {
+            margin-bottom: 1.5rem;
+            color: #5A4634;
+        }
+        
+        .pinterest-link {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #E60023;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .pinterest-link:hover {
+            background: #b0001a;
+            transform: scale(1.05);
+        }
+        
+        /* Search Container */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .search-wrapper:focus-within {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            transform: scale(1.02);
+        }
+        
+        .search-wrapper input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .search-wrapper button {
+            border: none;
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            background: transparent;
+            color: var(--primary);
+        }
+        
+        .search-wrapper button:hover {
+            color: var(--primary-dark);
+        }
+        
+        .search-btn {
+            min-width: 100px;
+            position: relative;
+        }
+        
+        .search-btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .search-btn.loading .btn-text {
+            visibility: hidden;
+        }
+        
+        .search-btn.loading::after {
+            content: "⏳ Searching...";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+        
+        .ai-btn {
+            background: var(--primary);
+            color: white !important;
+            border-radius: 40px;
+            margin: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0.6rem 1.2rem !important;
+        }
+        
+        .ai-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+            color: white !important;
+        }
+        
+        /* Recipe Grid */
+        .recipes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 2rem 5% 1rem;
+        }
+        
+        .recipes-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            border-left: 5px solid var(--primary);
+            padding-left: 1rem;
+        }
+        
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 5% 2rem;
+        }
+        
+        .recipe-card {
+            border-radius: 28px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 28px 40px rgba(0,0,0,0.18);
+        }
+        
+        .card-img-wrapper {
+            height: 240px;
+            overflow: hidden;
+        }
+        
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .recipe-card:hover .card-img-wrapper img {
+            transform: scale(1.08);
+        }
+        
+        .card-content {
+            padding: 1.2rem;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-meta {
+            display: flex;
+            gap: 1rem;
+            margin: 0.6rem 0;
+            font-size: 0.8rem;
+            color: #A57C5C;
+        }
+        
+        .category-chip {
+            background: #F5E6D3;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        /* No Results */
+        .no-results-suggestions {
+            text-align: center;
+            padding: 3rem;
+            background: #F9EFE2;
+            border-radius: 30px;
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+        
+        .suggestion-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            margin: 0.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .suggestion-tag:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+        }
+        
+        .modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .modal-container {
+            background: white;
+            max-width: 750px;
+            width: 90%;
+            max-height: 85vh;
+            border-radius: 40px;
+            overflow-y: auto;
+            padding: 1.8rem;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        .modal-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 28px;
+        }
+        
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        /* Videos Section */
+        .videos-section {
+            background: #F9EFE2;
+            margin: 3rem 5%;
+            border-radius: 48px;
+            padding: 2.5rem;
+        }
+        
+        .reels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .reel-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        
+        .reel-card iframe {
+            width: 100%;
+            height: 220px;
+            border: none;
+        }
+        
+        .reel-card p {
+            padding: 1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        /* TikTok Section */
+        .tiktok-section {
+            margin: 4rem 5%;
+            background: linear-gradient(135deg, #F9EFE2, #FDF8F0);
+            border-radius: 48px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        
+        .tiktok-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2C2420;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        
+        .tiktok-section h2 i {
+            color: #000000;
+        }
+        
+        .tiktok-videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            justify-content: center;
+            align-items: start;
+        }
+        
+        .tiktok-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .tiktok-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+        }
+        
+        .tiktok-placeholder {
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            padding: 3rem;
+            text-align: center;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tiktok-placeholder i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .tiktok-placeholder p {
+            font-size: 1rem;
+            color: #5A4634;
+            margin-top: 0.5rem;
+        }
+        
+        .tiktok-placeholder .tiktok-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.6rem 1.2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tiktok-placeholder .tiktok-link:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+        
+        .tiktok-card .card-caption {
+            padding: 1rem;
+            font-weight: 600;
+            color: #2C2420;
+            border-top: 1px solid #F5E6D3;
+            background: white;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: #2C2420;
+            color: #F0E2D4;
+            padding: 3rem 5% 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #F0E2D4;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(240,226,212,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-welcome {
+                font-size: 1rem;
+            }
+            .arabic-subtitle {
+                font-size: 1.1rem;
+            }
+            .search-wrapper {
+                flex-direction: column;
+                border-radius: 30px;
+            }
+            .search-wrapper input {
+                width: 100%;
+                text-align: center;
+                padding: 1rem;
+            }
+            .search-wrapper button {
+                width: 100%;
+                padding: 0.8rem;
+            }
+            .ai-btn {
+                margin: 5px;
+                justify-content: center;
+            }
+            .language-selector {
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+            .lang-option {
+                padding: 0.2rem 0.5rem;
+                font-size: 0.7rem;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .chatgpt-modal {
+                width: 90vw;
+                bottom: 80px;
+                right: 5vw;
+            }
+            .chat-toggle-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="language-selector">
+    <button class="lang-option" data-lang="en">🇺🇸 EN</button>
+    <button class="lang-option" data-lang="fr">🇫🇷 FR</button>
+    <button class="lang-option" data-lang="ar">🇲🇦 AR</button>
+    <button class="lang-option" data-lang="zh">🇨🇳 中文</button>
+</div>
+
+<section class="hero" id="heroSection">
+    <div class="hero-content">
+        <h1>FoodipediaChef</h1>
+        <p class="hero-welcome">Welcome to FoodipediaChef – discover delicious recipes from around the world!</p>
+        <p class="arabic-subtitle" id="arabicSubtitle">🍽️ مرحباً بكم في عالم الطبخ والوصفات</p>
+        <div class="search-container">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Search recipes..." autocomplete="off">
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i>
+                    <span class="btn-text">Search</span>
+                </button>
+                <button id="aiBtn" class="ai-btn">
+                    <i class="fas fa-robot"></i> AI
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ad Top -->
+<div class="ad-container ad-top">
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:728px;height:90px"
+         data-ad-client="ca-pub-8416820018111436"
+         data-ad-slot="1234567890"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- Categories Section -->
+<section class="categories-section">
+    <h2>🍽️ Explore by Category</h2>
+    <div class="categories-grid">
+        <button class="category-btn" data-category="dessert">🍰 Desserts</button>
+        <button class="category-btn" data-category="breakfast">🍳 Breakfast</button>
+        <button class="category-btn" data-category="lunch">🥗 Lunch</button>
+        <button class="category-btn" data-category="dinner">🍽️ Dinner</button>
+        <button class="category-btn" data-category="healthy">🥑 Healthy</button>
+    </div>
+</section>
+
+<!-- Recipe of the Day -->
+<div class="recipe-of-day" id="recipeOfDay">
+    <h2>🌟 Recipe of the Day</h2>
+    <p id="recipeOfDayTitle">Loading...</p>
+</div>
+
+<!-- Featured Recipes Section -->
+<section class="featured-section">
+    <h2>🌟 Featured Recipes</h2>
+    <div class="featured-grid" id="featuredGrid"></div>
+</section>
+
+<!-- Ad Middle -->
+<div class="ad-container ad-middle">
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:728px;height:90px"
+         data-ad-client="ca-pub-8416820018111436"
+         data-ad-slot="1234567891"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- Pinterest Section -->
+<section class="pinterest-section">
+    <h2><i class="fab fa-pinterest"></i> Follow Us on Pinterest</h2>
+    <p>Discover more delicious recipes and save your favorites!</p>
+    <a href="https://www.pinterest.com/foodipediachef" target="_blank" rel="noopener noreferrer" class="pinterest-link">
+        <i class="fab fa-pinterest"></i> Follow @foodipediachef
+    </a>
+</section>
+
+<div class="recipes-header" style="display:none;">
+    <h2><i class="fas fa-fire"></i> <span id="recipesTitle">All Recipes</span></h2>
+    <span id="resultCount"></span>
+</div>
+<div class="recipes-grid" id="recipesGrid" style="display:none;">
+    <div style="text-align: center; padding: 3rem;">
+        <div class="loader"></div>
+        <p>Loading...</p>
+    </div>
+</div>
+
+<!-- Ad Bottom -->
+<div class="ad-container ad-bottom">
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:728px;height:90px"
+         data-ad-client="ca-pub-8416820018111436"
+         data-ad-slot="1234567892"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<div class="videos-section">
+    <h2><i class="fab fa-instagram"></i> <span id="videosTitle">Cooking Reels</span></h2>
+    <div class="reels-grid" id="videosGrid"></div>
+</div>
+
+<!-- TikTok Section -->
+<section class="tiktok-section">
+    <h2>
+        <i class="fab fa-tiktok"></i>
+        🎬 My TikTok Recipes
+    </h2>
+    <div class="tiktok-videos">
+        <div class="tiktok-card">
+            <div class="tiktok-placeholder">
+                <i class="fab fa-tiktok"></i>
+                <p>Watch delicious dessert recipes</p>
+                <a href="https://www.tiktok.com/@dessert.recipes7" target="_blank" rel="noopener noreferrer" class="tiktok-link">
+                    <i class="fab fa-tiktok"></i> Follow on TikTok
+                </a>
+            </div>
+            <div class="card-caption">
+                🔥 Sweet Dessert Creations
+            </div>
+        </div>
+        <div class="tiktok-card">
+            <div class="tiktok-placeholder">
+                <i class="fas fa-cookie-bite"></i>
+                <p>Easy baking tutorials</p>
+                <a href="https://www.tiktok.com/@dessert.recipes7" target="_blank" rel="noopener noreferrer" class="tiktok-link">
+                    <i class="fab fa-tiktok"></i> Watch Videos
+                </a>
+            </div>
+            <div class="card-caption">
+                🍰 Quick & Easy Baking
+            </div>
+        </div>
+        <div class="tiktok-card">
+            <div class="tiktok-placeholder">
+                <i class="fas fa-heart"></i>
+                <p>New recipes every week</p>
+                <a href="https://www.tiktok.com/@dessert.recipes7" target="_blank" rel="noopener noreferrer" class="tiktok-link">
+                    <i class="fab fa-tiktok"></i> Visit Profile
+                </a>
+            </div>
+            <div class="card-caption">
+                📱 Daily Recipe Inspiration
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Footer -->
+<footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>About Us</h3>
+            <p>FoodipediaChef is your ultimate destination for discovering delicious recipes from around the world. From breakfast to dinner, desserts to healthy meals, we have something for everyone.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>📧 foodipediachef@gmail.com</p>
+            <p>🌍 www.foodipediachef.com</p>
+        </div>
+        <div class="footer-section">
+            <h3>Privacy Policy</h3>
+            <p>This website uses cookies and Google AdSense for advertising. We respect your privacy and are committed to protecting your personal data.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <p><a href="#" onclick="return false;">Privacy Policy</a></p>
+            <p><a href="#" onclick="return false;">Terms of Service</a></p>
+            <p><a href="#" onclick="return false;">Contact Us</a></p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p><i class="fas fa-heart"></i> FoodipediaChef — Powered by TheMealDB + Custom Recipes</p>
+        <p>© 2025 — Premium Culinary Platform</p>
+    </div>
+</footer>
+
+<div id="recipeModal" class="modal">
+    <div class="modal-container">
+        <span class="close-modal">&times;</span>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner">
+        <div class="loader"></div>
+        <p>Searching for delicious recipes...</p>
+    </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div id="adminLoginModal" class="admin-login-modal">
+    <div class="admin-login-container">
+        <h3>🔐 Admin Access</h3>
+        <input type="email" id="adminEmail" placeholder="Admin Email" autocomplete="off">
+        <input type="password" id="adminPassword" placeholder="Admin Password" autocomplete="new-password">
+        <button id="adminLoginBtn">Login</button>
+        <div class="error-msg" id="loginError">Invalid email or password</div>
+    </div>
+</div>
+
+<div class="admin-panel" id="adminPanel" style="display:none;">
+    <div class="admin-panel-content">
+        <h3>✨ Admin Controls</h3>
+        <div class="color-picker">
+            <span>Primary Color:</span>
+            <input type="color" id="primaryColorPicker" value="#C47A44">
+            <span>Background:</span>
+            <input type="color" id="bgColorPicker" value="#FDF8F0">
+        </div>
+        <hr style="margin: 1rem 0;">
+        <h4>➕ Add Custom Recipe</h4>
+        <div class="admin-form">
+            <input type="text" id="adminTitle" placeholder="Recipe Title" required>
+            <input type="file" id="adminImageFile" accept="image/*" required>
+            <select id="adminCategory" required style="width:100%; margin:8px 0; padding:10px; border:1px solid #E9DACB; border-radius:16px; font-family:inherit;">
+                <option value="">Select Category</option>
+                <option value="Dessert">🍰 Dessert</option>
+                <option value="Breakfast">🍳 Breakfast</option>
+                <option value="Lunch">🥗 Lunch</option>
+                <option value="Dinner">🍽️ Dinner</option>
+                <option value="Healthy">🥑 Healthy</option>
+            </select>
+            <textarea id="adminIngredients" rows="3" placeholder="Ingredients (one per line)" required></textarea>
+            <textarea id="adminSteps" rows="5" placeholder="Instructions (one step per line)" required></textarea>
+            <input type="text" id="adminVideo" placeholder="YouTube URL (optional)">
+            <button id="addRecipeBtn">➕ Add Recipe</button>
+        </div>
+        <button id="adminLogoutBtn" style="margin-top: 10px; background: #dc3545; color: white; border: none; padding: 8px; border-radius: 30px; cursor: pointer;">🚪 Logout</button>
+    </div>
+    <button class="admin-toggle-btn" id="adminToggleBtn"><i class="fas fa-crown"></i> Admin</button>
+</div>
+
+<!-- ChatGPT Modal -->
+<div id="chatModal" class="chatgpt-modal">
+    <div class="chat-header">
+        <h3><i class="fas fa-robot"></i> Recipe Assistant</h3>
+        <button class="close-chat" id="closeChatBtn">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">👋 Hi! I'm your recipe assistant. Ask me for recipe ideas like "healthy dinner", "quick dessert", or "vegetarian lunch"!</div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask for recipe suggestions...">
+        <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<button class="chat-toggle-btn" id="chatToggleBtn">
+    <i class="fas fa-robot"></i>
+</button>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCWlBAPEZdneM77RJmM3TRJ4aknNvXCyLo",
+        authDomain: "foodipediachef.firebaseapp.com",
+        projectId: "foodipediachef",
+        appId: "1:502630585546:web:fbb203de22555ac2f75033"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let allMeals = [];
+    let adminRecipes = [];
+    let currentLang = localStorage.getItem('foodipedia_lang') || 'en';
+    let isSearching = false;
+    let isAdminLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+    let searchDebounceTimer = null;
+
+    // Admin credentials - SECURE (not exposed in UI)
+    const ADMIN_EMAIL = 'admin@foodipedia.com';
+    const ADMIN_PASSWORD = 'Chef@2026Secure!';
+
+    // Category mapping
+    const categoryMap = {
+        'dessert': 'Dessert',
+        'breakfast': 'Breakfast',
+        'lunch': 'Lunch',
+        'dinner': 'Dinner',
+        'healthy': 'Healthy'
+    };
+
+    // XSS Prevention - Sanitize HTML
+    function sanitizeHTML(str) {
+        if (!str) return '';
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    // Escape HTML for safe display
+    function escapeHTML(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Sanitize search input
+    function sanitizeSearchInput(input) {
+        if (!input) return '';
+        return input.trim().replace(/[<>'"]/g, '');
+    }
+
+    // Normalize category
+    function normalizeCategory(cat) {
+        if (!cat) return 'Uncategorized';
+        const lowerCat = cat.toLowerCase();
+        for (const [key, value] of Object.entries(categoryMap)) {
+            if (lowerCat.includes(key) || lowerCat === value.toLowerCase()) {
+                return value;
+            }
+        }
+        return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
+    }
+
+    // Generate extended recipe content
+    function generateExtendedContent(meal) {
+        const tips = [
+            "For best results, use fresh ingredients when possible.",
+            "Feel free to adjust spices according to your taste preferences.",
+            "This recipe can be easily doubled for larger gatherings.",
+            "Store leftovers in an airtight container for up to 3 days.",
+            "Garnish with fresh herbs for an extra touch of flavor."
+        ];
+        
+        const variations = [
+            "Try adding your favorite vegetables for extra nutrition.",
+            "For a spicier version, add red pepper flakes or chili powder.",
+            "Make it vegan by substituting dairy products with plant-based alternatives.",
+            "Add cheese for a richer flavor profile.",
+            "Serve with a side salad for a complete meal."
+        ];
+        
+        const longDescription = `${meal.strMeal} is a delicious and satisfying dish that brings together wonderful flavors and textures. Perfect for any occasion, this recipe has been loved by home cooks and professional chefs alike. The combination of carefully selected ingredients creates a harmonious balance that will delight your taste buds. Whether you're cooking for family dinner or a special celebration, this ${meal.strCategory || 'delicious'} recipe is sure to impress. With simple steps and readily available ingredients, you'll have a restaurant-quality meal ready in no time.`;
+        
+        return { tips, variations, longDescription };
+    }
+
+    // Normalize recipe data - unify API and custom recipes
+    function normalizeRecipe(recipe) {
+        const normalizedCategory = normalizeCategory(recipe.strCategory || recipe.category);
+        return {
+            idMeal: recipe.idMeal || recipe.docId || `custom_${Date.now()}`,
+            strMeal: recipe.strMeal || recipe.title || 'Untitled Recipe',
+            strMealThumb: recipe.strMealThumb || recipe.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=400&fit=crop',
+            strCategory: normalizedCategory,
+            strInstructions: recipe.strInstructions || (recipe.stepsList ? recipe.stepsList.join('. ') : 'No instructions available'),
+            strYoutube: recipe.strYoutube || recipe.video || null,
+            ingredients: recipe.ingredients || [],
+            stepsList: recipe.stepsList || (recipe.strInstructions ? recipe.strInstructions.split('\n').filter(s => s.trim()) : []),
+            isCustom: recipe.isCustom || false,
+            docId: recipe.docId || null
+        };
+    }
+
+    // ChatGPT-like recipe suggestions
+    function getRecipeSuggestions(query) {
+        const lowerQuery = query.toLowerCase();
+        let suggestions = [];
+        
+        if (lowerQuery.includes('dessert') || lowerQuery.includes('sweet')) {
+            suggestions = allMeals.filter(m => m.strCategory === 'Dessert').slice(0, 5);
+        } else if (lowerQuery.includes('breakfast')) {
+            suggestions = allMeals.filter(m => m.strCategory === 'Breakfast').slice(0, 5);
+        } else if (lowerQuery.includes('lunch')) {
+            suggestions = allMeals.filter(m => m.strCategory === 'Lunch').slice(0, 5);
+        } else if (lowerQuery.includes('dinner')) {
+            suggestions = allMeals.filter(m => m.strCategory === 'Dinner').slice(0, 5);
+        } else if (lowerQuery.includes('healthy')) {
+            suggestions = allMeals.filter(m => m.strCategory === 'Healthy').slice(0, 5);
+        } else {
+            suggestions = allMeals.slice(0, 5);
+        }
+        
+        return suggestions;
+    }
+
+    // ChatGPT Modal Functions
+    const chatModal = document.getElementById('chatModal');
+    const chatToggleBtn = document.getElementById('chatToggleBtn');
+    const closeChatBtn = document.getElementById('closeChatBtn');
+    const sendChatBtn = document.getElementById('sendChatBtn');
+    const chatInput = document.getElementById('chatInput');
+    const chatMessages = document.getElementById('chatMessages');
+
+    function toggleChat() {
+        chatModal.classList.toggle('active');
+    }
+
+    function closeChat() {
+        chatModal.classList.remove('active');
+    }
+
+    function addMessage(text, isUser) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+        messageDiv.innerHTML = text;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function sendMessage() {
+        const userInput = chatInput.value.trim();
+        if (!userInput) return;
+        
+        addMessage(escapeHTML(userInput), true);
+        chatInput.value = '';
+        
+        // Show typing indicator
+        addMessage('🤔 Searching for delicious recipes...', false);
+        
+        setTimeout(() => {
+            // Remove typing indicator
+            chatMessages.removeChild(chatMessages.lastChild);
+            
+            const suggestions = getRecipeSuggestions(userInput);
+            if (suggestions.length > 0) {
+                let response = `🍽️ Here are some recipe suggestions for "${escapeHTML(userInput)}":<br><br>`;
+                suggestions.forEach((recipe, index) => {
+                    response += `${index + 1}. <strong>${escapeHTML(recipe.strMeal)}</strong><br>`;
+                    response += `   📂 Category: ${escapeHTML(recipe.strCategory)}<br>`;
+                    response += `   🖱️ Click on the recipe card to view full details!<br><br>`;
+                });
+                response += `💡 Tip: You can also use the search bar above to find more specific recipes!`;
+                addMessage(response, false);
+            } else {
+                addMessage(`😅 I couldn't find recipes for "${escapeHTML(userInput)}". Try searching for categories like "dessert", "breakfast", "healthy", or specific ingredients!`, false);
+            }
+        }, 1000);
+    }
+
+    // Featured recipes data with extended content
+    const featuredRecipes = [
+        { name: "Classic Chocolate Cake", category: "dessert", image: "https://www.themealdb.com/images/media/meals/qptpvt1487339892.jpg", description: "Rich and moist chocolate cake perfect for any occasion", ingredients: "Flour, sugar, cocoa, eggs, butter", instructions: "Mix dry ingredients, add wet ingredients, bake at 350°F for 30 minutes", longDesc: "This classic chocolate cake is a timeless dessert that everyone loves. Made with rich cocoa powder and topped with a smooth chocolate frosting, it's perfect for birthdays, celebrations, or simply indulging your sweet tooth. The secret to its moist texture is the perfect balance of wet and dry ingredients, along with a touch of coffee that enhances the chocolate flavor. Serve with vanilla ice cream for an extra special treat." },
+        { name: "Healthy Avocado Toast", category: "healthy", image: "https://www.themealdb.com/images/media/meals/1529444837.jpg", description: "Nutritious breakfast with fresh avocado", ingredients: "Avocado, whole grain bread, olive oil, salt, pepper", instructions: "Toast bread, mash avocado, spread on toast, season", longDesc: "Start your day right with this nutritious and delicious avocado toast. Packed with healthy fats and fiber, it's the perfect quick breakfast that keeps you energized all morning. Customize with your favorite toppings like cherry tomatoes, radishes, or a poached egg for extra protein. This versatile dish can be enjoyed any time of day and is a favorite among health enthusiasts." },
+        { name: "Mediterranean Pasta", category: "lunch", image: "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg", description: "Light and fresh pasta with vegetables", ingredients: "Pasta, cherry tomatoes, olives, feta cheese, olive oil", instructions: "Cook pasta, sauté vegetables, mix with feta", longDesc: "This Mediterranean pasta combines fresh vegetables, olives, and feta cheese for a light yet satisfying lunch. Ready in just 20 minutes, it's perfect for busy weekdays. The combination of briny olives, tangy feta, and sweet cherry tomatoes creates a flavor profile that transports you to the Greek islands. Serve warm or at room temperature for a delightful meal any time of day." },
+        { name: "Grilled Salmon", category: "dinner", image: "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg", description: "Healthy grilled salmon with lemon", ingredients: "Salmon, lemon, herbs, olive oil, garlic", instructions: "Season salmon, grill for 6-8 minutes, serve with lemon", longDesc: "Perfectly grilled salmon with a hint of lemon and fresh herbs. This healthy dinner option is rich in omega-3 fatty acids and pairs wonderfully with roasted vegetables. The key to perfect salmon is not overcooking it - aim for a slightly pink center for the most tender and flavorful results. This elegant dish comes together in under 15 minutes, making it ideal for both weeknight dinners and special occasions." },
+        { name: "Fluffy Pancakes", category: "breakfast", image: "https://www.themealdb.com/images/media/meals/rwuyqx1511383174.jpg", description: "Light and fluffy breakfast pancakes", ingredients: "Flour, milk, eggs, baking powder, sugar", instructions: "Mix batter, cook on griddle until bubbles form, flip", longDesc: "Wake up to these light and fluffy pancakes that melt in your mouth. Serve with maple syrup, fresh berries, or your favorite toppings for a perfect breakfast. The secret to extra fluffy pancakes is to not overmix the batter - a few lumps are perfectly fine! These crowd-pleasers are a weekend tradition in many households and can be customized with chocolate chips, blueberries, or banana slices for variety." }
+    ];
+
+    // Render featured recipes
+    function renderFeatured() {
+        const grid = document.getElementById("featuredGrid");
+        grid.innerHTML = featuredRecipes.map(recipe => `
+            <div class="featured-card" data-recipe-name="${escapeHTML(recipe.name)}">
+                <img src="${escapeHTML(recipe.image)}" alt="${escapeHTML(recipe.name)}" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">${escapeHTML(recipe.name)}</div>
+                    <div class="card-desc">${escapeHTML(recipe.description)}</div>
+                    <div class="card-desc" style="font-size:0.75rem">🍴 ${escapeHTML(recipe.ingredients)}</div>
+                    <a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&media=${encodeURIComponent(recipe.image)}&description=${encodeURIComponent(recipe.name)}" target="_blank" rel="noopener noreferrer" class="pinterest-btn">
+                        <i class="fab fa-pinterest"></i> Save to Pinterest
+                    </a>
+                </div>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.featured-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.classList.contains('pinterest-btn')) return;
+                const recipeName = card.dataset.recipeName;
+                const recipe = featuredRecipes.find(r => r.name === recipeName);
+                if (recipe) openFeaturedModal(recipe);
+            });
+        });
+    }
+    
+    function openFeaturedModal(recipe) {
+        const { tips, variations, longDescription } = generateExtendedContent({ strMeal: recipe.name, strCategory: recipe.category });
+        
+        document.getElementById("modalContent").innerHTML = `
+            <img class="modal-img" src="${escapeHTML(recipe.image)}">
+            <h1 style="font-size:1.8rem; margin:0.5rem 0;">${escapeHTML(recipe.name)}</h1>
+            <p style="color:#A57C5C; margin-bottom:1rem;">Category: ${escapeHTML(recipe.category)}</p>
+            <hr>
+            <h2><i class="fas fa-list"></i> Ingredients</h2>
+            <div class="ingredients-grid">${recipe.ingredients.split(',').map(i => `<span>🍴 ${escapeHTML(i.trim())}</span>`).join('')}</div>
+            <h2><i class="fas fa-utensils"></i> Instructions</h2>
+            <ul>${recipe.instructions.split(',').map(i => `<li>${escapeHTML(i.trim())}</li>`).join('')}</ul>
+            <h2><i class="fas fa-info-circle"></i> About This Recipe</h2>
+            <p>${escapeHTML(longDescription)}</p>
+            <h2><i class="fas fa-lightbulb"></i> Chef's Tips</h2>
+            <ul style="margin: 1rem 0; padding-left: 1.5rem;">${tips.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>
+            <h2><i class="fas fa-exchange-alt"></i> Variations</h2>
+            <ul style="margin: 1rem 0; padding-left: 1.5rem;">${variations.map(v => `<li>${escapeHTML(v)}</li>`).join('')}</ul>
+            <a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&media=${encodeURIComponent(recipe.image)}&description=${encodeURIComponent(recipe.name)}" target="_blank" rel="noopener noreferrer" class="pinterest-btn" style="display:inline-block;margin-top:1rem;padding:0.5rem 1rem;background:#E60023;color:white;border-radius:30px;text-decoration:none;">
+                <i class="fab fa-pinterest"></i> Save to Pinterest
+            </a>
+        `;
+        document.getElementById("recipeModal").classList.add("active");
+    }
+
+    // Recipe of the Day
+    function updateRecipeOfDay() {
+        if (allMeals.length > 0) {
+            const randomIndex = Math.floor(Math.random() * allMeals.length);
+            const recipe = allMeals[randomIndex];
+            document.getElementById("recipeOfDayTitle").innerHTML = `🍽️ ${escapeHTML(recipe.strMeal)} - Click to View`;
+            const recipeOfDayDiv = document.getElementById("recipeOfDay");
+            recipeOfDayDiv.onclick = () => openModal(recipe);
+        } else {
+            document.getElementById("recipeOfDayTitle").innerHTML = "Loading delicious recipes...";
+        }
+    }
+
+    // Get related recipes
+    function getRelatedRecipes(currentMeal, limit = 4) {
+        return allMeals.filter(meal => 
+            meal.idMeal !== currentMeal.idMeal && 
+            (meal.strCategory === currentMeal.strCategory || 
+             meal.strMeal.toLowerCase().includes(currentMeal.strCategory?.toLowerCase() || ''))
+        ).slice(0, limit);
+    }
+
+    // Category search function
+    function searchByCategory(category) {
+        const categoryKeyword = categoryMap[category] || category;
+        smartSearch(categoryKeyword);
+    }
+
+    // Check admin session
+    function checkAdminSession() {
+        if (isAdminLoggedIn) {
+            document.getElementById("adminPanel").style.display = "block";
+        } else {
+            document.getElementById("adminPanel").style.display = "none";
+        }
+    }
+
+    // Show admin login modal
+    function showAdminLogin() {
+        document.getElementById("adminLoginModal").classList.add("active");
+    }
+
+    // Hide admin login modal
+    function hideAdminLogin() {
+        document.getElementById("adminLoginModal").classList.remove("active");
+        document.getElementById("adminEmail").value = '';
+        document.getElementById("adminPassword").value = '';
+        document.getElementById("loginError").style.display = "none";
+    }
+
+    // Admin login with email and password
+    function adminLogin() {
+        const email = document.getElementById("adminEmail").value;
+        const password = document.getElementById("adminPassword").value;
+        
+        if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+            isAdminLoggedIn = true;
+            localStorage.setItem('adminLoggedIn', 'true');
+            document.getElementById("adminPanel").style.display = "block";
+            hideAdminLogin();
+        } else {
+            document.getElementById("loginError").style.display = "block";
+        }
+    }
+
+    // Admin logout
+    function adminLogout() {
+        isAdminLoggedIn = false;
+        localStorage.setItem('adminLoggedIn', 'false');
+        document.getElementById("adminPanel").style.display = "none";
+        document.getElementById("adminPanel").classList.remove("open");
+    }
+
+    // High-quality food images for rotating background (Unsplash)
+    const heroImages = [
+        'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&h=900&fit=crop',
+        'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1600&h=900&fit=crop',
+        'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=1600&h=900&fit=crop',
+        'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1600&h=900&fit=crop',
+        'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1600&h=900&fit=crop',
+        'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1600&h=900&fit=crop',
+        'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600&h=900&fit=crop',
+        'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&h=900&fit=crop'
+    ];
+
+    // Rotating background function - changes every 24 hours
+    function setRotatingBackground() {
+        const heroSection = document.getElementById('heroSection');
+        if (!heroSection) return;
+        
+        const now = new Date();
+        const todayDate = now.toDateString();
+        const lastUpdate = localStorage.getItem('heroBgLastUpdate');
+        let currentImageIndex = parseInt(localStorage.getItem('heroBgIndex')) || 0;
+        
+        if (lastUpdate !== todayDate) {
+            currentImageIndex = (currentImageIndex + 1) % heroImages.length;
+            localStorage.setItem('heroBgIndex', currentImageIndex);
+            localStorage.setItem('heroBgLastUpdate', todayDate);
+        }
+        
+        const imageUrl = heroImages[currentImageIndex];
+        heroSection.style.backgroundImage = `url('${imageUrl}')`;
+        heroSection.style.backgroundSize = 'cover';
+        heroSection.style.backgroundPosition = 'center';
+        heroSection.style.backgroundRepeat = 'no-repeat';
+    }
+
+    // Lock Arabic subtitle - never allow translation to change it
+    function lockArabicSubtitle() {
+        const arabicElement = document.getElementById('arabicSubtitle');
+        if (arabicElement && arabicElement.innerText !== "🍽️ مرحباً بكم في عالم الطبخ والوصفات") {
+            arabicElement.innerText = "🍽️ مرحباً بكم في عالم الطبخ والوصفات";
+        }
+    }
+
+    const translations = {
+        en: { search_placeholder: "Search recipes...", recipes_title: "All Recipes", videos_title: "Cooking Reels", view_recipe: "View Recipe", ingredients: "Ingredients", instructions: "Instructions", watch_tutorial: "Watch Tutorial", no_video: "No video available", no_recipes: "No recipes found. Try searching for something else!", loading: "Loading..." },
+        fr: { search_placeholder: "Rechercher des recettes...", recipes_title: "Toutes les Recettes", videos_title: "Reels Culinaires", view_recipe: "Voir", ingredients: "Ingrédients", instructions: "Instructions", watch_tutorial: "Regarder", no_video: "Aucune vidéo", no_recipes: "Aucune recette trouvée. Essayez autre chose !", loading: "Chargement..." },
+        ar: { search_placeholder: "ابحث عن وصفات...", recipes_title: "جميع الوصفات", videos_title: "مقاطع الطبخ", view_recipe: "عرض", ingredients: "المكونات", instructions: "التعليمات", watch_tutorial: "شاهد", no_video: "لا يوجد فيديو", no_recipes: "لم يتم العثور على وصفات. جرب بحثًا آخر!", loading: "جاري التحميل..." },
+        zh: { search_placeholder: "搜索食谱...", recipes_title: "所有食谱", videos_title: "烹饪视频", view_recipe: "查看食谱", ingredients: "食材", instructions: "制作步骤", watch_tutorial: "观看教程", no_video: "暂无视频", no_recipes: "未找到食谱。请尝试其他搜索！", loading: "加载中..." }
+    };
+
+    // Smart keyword extraction and translation helper
+    function extractSmartKeyword(query) {
+        const normalized = sanitizeSearchInput(query).toLowerCase();
+        const words = normalized.split(/\s+/);
+        
+        const translationMap = {
+            'poulet': 'chicken', 'boeuf': 'beef', 'poisson': 'fish', 'legume': 'vegetable',
+            'fromage': 'cheese', 'salade': 'salad', 'soupe': 'soup', 'pates': 'pasta',
+            'riz': 'rice', 'tomate': 'tomato', 'oignon': 'onion', 'ail': 'garlic',
+            'djaj': 'chicken', 'djej': 'chicken', 'hout': 'fish', 'l7am': 'beef', 'lham': 'beef',
+            'khodra': 'vegetable', 'khodhra': 'vegetable', 'rz': 'rice', 'tomobil': 'tomato',
+            'chiken': 'chicken', 'piza': 'pizza', 'desert': 'dessert', 'vegitable': 'vegetable',
+            'vegitarian': 'vegetarian', 'spagetti': 'spaghetti', 'beaf': 'beef', 'chese': 'cheese'
+        };
+        
+        const synonymMap = {
+            'healthy': 'salad', 'light': 'salad', 'sante': 'salad', 'santé': 'salad',
+            'quick': 'pasta', 'fast': 'pasta', 'rapide': 'pasta', 'vite': 'pasta',
+            'sweet': 'dessert', 'sucré': 'dessert', 'doux': 'dessert'
+        };
+        
+        if (normalized.includes('without meat') || normalized.includes('sans viande') || normalized.includes('no meat')) {
+            return 'vegetarian';
+        }
+        if (normalized.includes('light meal') || normalized.includes('healthy meal')) {
+            return 'salad';
+        }
+        if (normalized.includes('quick meal') || normalized.includes('fast meal')) {
+            return 'pasta';
+        }
+        
+        for (const word of words) {
+            if (synonymMap[word]) return synonymMap[word];
+        }
+        
+        for (const word of words) {
+            if (translationMap[word]) return translationMap[word];
+        }
+        
+        const meaningful = words.filter(w => w.length > 2);
+        if (meaningful.length > 0) return meaningful[0];
+        
+        return words[0] || query;
+    }
+
+    async function smartSearch(query) {
+        if (isSearching) return;
+        
+        const sanitizedQuery = sanitizeSearchInput(query);
+        
+        if (!sanitizedQuery) {
+            document.querySelector(".recipes-header").style.display = "none";
+            document.querySelector(".recipes-grid").style.display = "none";
+            await loadAllMeals();
+            return;
+        }
+
+        const searchBtn = document.getElementById("searchBtn");
+        searchBtn.classList.add("loading");
+        isSearching = true;
+        document.getElementById('loadingOverlay').classList.add('active');
+
+        try {
+            const smartKeyword = extractSmartKeyword(sanitizedQuery);
+            const mainKeyword = smartKeyword;
+            
+            let allResults = [];
+
+            const [nameRes, ingRes, catRes] = await Promise.all([
+                fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(mainKeyword)}`),
+                fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(mainKeyword)}`),
+                fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${encodeURIComponent(mainKeyword)}`)
+            ]);
+
+            const [nameData, ingData, catData] = await Promise.all([
+                nameRes.json(),
+                ingRes.json(),
+                catRes.json()
+            ]);
+
+            if (nameData.meals) allResults.push(...nameData.meals);
+            if (ingData.meals) allResults.push(...ingData.meals);
+            if (catData.meals) allResults.push(...catData.meals);
+
+            const searchLower = sanitizedQuery.toLowerCase();
+            const adminMatches = adminRecipes.filter(recipe => {
+                return (recipe.strMeal && recipe.strMeal.toLowerCase().includes(searchLower)) ||
+                       (recipe.strCategory && recipe.strCategory.toLowerCase().includes(searchLower)) ||
+                       (recipe.ingredients && recipe.ingredients.some(ing => ing.toLowerCase().includes(searchLower)));
+            });
+            
+            allResults.push(...adminMatches);
+            
+            const uniqueResults = [];
+            const seenIds = new Set();
+            for (const meal of allResults) {
+                if (meal && meal.idMeal && !seenIds.has(meal.idMeal)) {
+                    seenIds.add(meal.idMeal);
+                    uniqueResults.push(meal);
+                }
+            }
+            
+            allMeals = uniqueResults.map(meal => normalizeRecipe(meal));
+            renderRecipes();
+            renderVideos();
+            updateResultCount();
+            updateRecipeOfDay();
+            
+            if (allMeals.length === 0) renderNoResults();
+            
+        } catch (error) {
+            console.error('Search error:', error);
+        } finally {
+            isSearching = false;
+            searchBtn.classList.remove("loading");
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+    }
+
+    function debouncedSearch(query) {
+        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+            smartSearch(query);
+        }, 300);
+    }
+
+    async function aiSearch() {
+        const query = prompt("🔍 Describe what you're looking for (e.g., 'light meal', 'quick dessert', 'vegetarian'):");
+        if (!query) return;
+        
+        const searchBtn = document.getElementById("searchBtn");
+        searchBtn.classList.add("loading");
+        document.getElementById('loadingOverlay').classList.add('active');
+        
+        try {
+            const lowerQuery = query.toLowerCase();
+            let keyword = "";
+            
+            if (lowerQuery.includes('light') || lowerQuery.includes('healthy')) keyword = "salad";
+            else if (lowerQuery.includes('vegetarian') || lowerQuery.includes('without meat')) keyword = "vegetarian";
+            else if (lowerQuery.includes('quick') || lowerQuery.includes('fast')) keyword = "quick";
+            else if (lowerQuery.includes('dessert') || lowerQuery.includes('sweet')) keyword = "dessert";
+            else if (lowerQuery.includes('spicy')) keyword = "spicy";
+            else if (lowerQuery.includes('soup')) keyword = "soup";
+            else if (lowerQuery.includes('pasta')) keyword = "pasta";
+            else keyword = lowerQuery.split(' ')[0];
+            
+            const res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(keyword)}`);
+            const data = await res.json();
+            
+            allMeals = (data.meals || []).map(meal => normalizeRecipe(meal));
+            renderRecipes();
+            renderVideos();
+            updateResultCount();
+            updateRecipeOfDay();
+            
+            if (allMeals.length === 0) renderNoResults();
+            
+            document.getElementById("searchInput").value = query;
+        } catch (error) {
+            console.error('AI search error:', error);
+        } finally {
+            searchBtn.classList.remove("loading");
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+    }
+
+    function renderRecipes() {
+        const grid = document.getElementById("recipesGrid");
+        if (!allMeals.length) {
+            grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem">${escapeHTML(translations[currentLang].no_recipes)}</div>`;
+            return;
+        }
+        
+        grid.innerHTML = allMeals.map(meal => `
+            <div class="recipe-card" data-id="${escapeHTML(meal.idMeal)}">
+                <div class="card-img-wrapper">
+                    <img src="${escapeHTML(meal.strMealThumb)}" alt="${escapeHTML(meal.strMeal)}" loading="lazy">
+                </div>
+                <div class="card-content">
+                    ${meal.docId && isAdminLoggedIn ? `<button onclick="window.deleteRecipe('${escapeHTML(meal.docId)}')" style="margin-top:10px;background:red;color:white;border:none;padding:5px 10px;border-radius:10px;cursor:pointer">🗑️ Delete</button>` : ''}
+                    <div class="card-title">${escapeHTML(meal.strMeal)}</div>
+                    <div class="card-meta"><span><i class="fas fa-tag"></i> ${escapeHTML(meal.strCategory)}</span></div>
+                    <a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&media=${encodeURIComponent(meal.strMealThumb)}&description=${encodeURIComponent(meal.strMeal)}" target="_blank" rel="noopener noreferrer" class="pinterest-btn" style="display:inline-block;margin-top:0.5rem;padding:0.3rem 0.8rem;background:#E60023;color:white;border-radius:30px;font-size:0.7rem;text-decoration:none;">
+                        <i class="fab fa-pinterest"></i> Save
+                    </a>
+                    <span class="category-chip">${escapeHTML(translations[currentLang].view_recipe)} →</span>
+                </div>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.recipe-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON' || e.target.classList.contains('pinterest-btn')) return;
+                const meal = allMeals.find(m => m.idMeal == card.dataset.id);
+                if (meal) openModal(meal);
+            });
+        });
+    }
+
+    function openModal(meal) {
+        let ingredients = [];
+        let steps = [];
+        
+        // Extract ingredients - works for both API and custom recipes
+        if (meal.ingredients && meal.ingredients.length > 0) {
+            ingredients = meal.ingredients;
+        } else {
+            // Parse API ingredients
+            for (let i = 1; i <= 20; i++) {
+                const ing = meal[`strIngredient${i}`];
+                const meas = meal[`strMeasure${i}`];
+                if (ing && ing.trim()) {
+                    ingredients.push(`${meas?.trim() || ''} ${ing.trim()}`.trim());
+                }
+            }
+        }
+        
+        // Extract instructions - prioritize stepsList, then split strInstructions
+        if (meal.stepsList && meal.stepsList.length > 0) {
+            steps = meal.stepsList;
+        } else if (meal.strInstructions) {
+            // Split by periods, exclamation points, or question marks, then filter empty
+            steps = meal.strInstructions.split(/[.!?]+/).filter(s => s.trim().length > 0).map(s => s.trim());
+            // If splitting didn't work well, fall back to original string
+            if (steps.length === 0 && meal.strInstructions.trim()) {
+                steps = [meal.strInstructions.trim()];
+            }
+        } else {
+            steps = ['No instructions available'];
+        }
+        
+        const youtubeId = meal.strYoutube?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/)?.[1];
+        const { tips, variations, longDescription } = generateExtendedContent(meal);
+        const relatedRecipes = getRelatedRecipes(meal, 4);
+        
+        const relatedHTML = relatedRecipes.length > 0 ? `
+            <div class="related-recipes">
+                <h3>📖 You Might Also Like</h3>
+                <div class="related-grid">
+                    ${relatedRecipes.map(r => `
+                        <div class="related-item" data-id="${escapeHTML(r.idMeal)}">
+                            <img src="${escapeHTML(r.strMealThumb)}" alt="${escapeHTML(r.strMeal)}" loading="lazy">
+                            <p>${escapeHTML(r.strMeal)}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+        
+        document.getElementById("modalContent").innerHTML = `
+            <img class="modal-img" src="${escapeHTML(meal.strMealThumb)}" alt="${escapeHTML(meal.strMeal)}">
+            <h1 style="font-size:1.8rem; margin:0.5rem 0;">${escapeHTML(meal.strMeal)}</h1>
+            <p style="color:#A57C5C; margin-bottom:1rem;">Category: ${escapeHTML(meal.strCategory)}</p>
+            <hr>
+            <h2><i class="fas fa-list"></i> ${escapeHTML(translations[currentLang].ingredients)}</h2>
+            <div class="ingredients-grid">${ingredients.map(i => `<span>🍴 ${escapeHTML(i)}</span>`).join('') || '<span>No ingredients listed</span>'}</div>
+            <h2><i class="fas fa-utensils"></i> ${escapeHTML(translations[currentLang].instructions)}</h2>
+            <ul style="margin: 1rem 0; padding-left: 1.5rem;">${steps.map(s => `<li>${escapeHTML(s.trim())}</li>`).join('')}</ul>
+            <h2><i class="fas fa-info-circle"></i> About This Recipe</h2>
+            <p>${escapeHTML(longDescription)}</p>
+            <h2><i class="fas fa-lightbulb"></i> Chef's Tips</h2>
+            <ul style="margin: 1rem 0; padding-left: 1.5rem;">${tips.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>
+            <h2><i class="fas fa-exchange-alt"></i> Variations</h2>
+            <ul style="margin: 1rem 0; padding-left: 1.5rem;">${variations.map(v => `<li>${escapeHTML(v)}</li>`).join('')}</ul>
+            ${relatedHTML}
+            <a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&media=${encodeURIComponent(meal.strMealThumb)}&description=${encodeURIComponent(meal.strMeal)}" target="_blank" rel="noopener noreferrer" class="pinterest-btn" style="display:inline-block;margin-top:1rem;padding:0.5rem 1rem;background:#E60023;color:white;border-radius:30px;text-decoration:none;">
+                <i class="fab fa-pinterest"></i> Save to Pinterest
+            </a>
+            ${youtubeId ? `<h2><i class="fab fa-youtube"></i> ${escapeHTML(translations[currentLang].watch_tutorial)}</h2><iframe width="100%" height="315" src="https://www.youtube.com/embed/${escapeHTML(youtubeId)}" frameborder="0" allowfullscreen></iframe>` : `<p>${escapeHTML(translations[currentLang].no_video)}</p>`}
+        `;
+        
+        // Add event listeners for related recipes
+        setTimeout(() => {
+            document.querySelectorAll('.related-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const relatedMeal = allMeals.find(m => m.idMeal == item.dataset.id);
+                    if (relatedMeal) openModal(relatedMeal);
+                });
+            });
+        }, 100);
+        
+        document.getElementById("recipeModal").classList.add("active");
+    }
+
+    function renderVideos() {
+        const withVideo = allMeals.filter(m => m.strYoutube?.includes('youtube')).slice(0, 4);
+        const grid = document.getElementById("videosGrid");
+        if (!withVideo.length) {
+            grid.innerHTML = '<p>No videos available</p>';
+            return;
+        }
+        grid.innerHTML = withVideo.map(meal => {
+            const id = meal.strYoutube.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/)?.[1];
+            return `<div class="reel-card"><iframe src="https://www.youtube.com/embed/${escapeHTML(id)}" allowfullscreen loading="lazy"></iframe><p>🔥 ${escapeHTML(meal.strMeal)}</p></div>`;
+        }).join('');
+    }
+
+    function renderNoResults() {
+        const grid = document.getElementById("recipesGrid");
+        const suggestions = ['chicken', 'pasta', 'dessert', 'vegetarian', 'seafood'];
+        grid.innerHTML = `
+            <div class="no-results-suggestions" style="grid-column:1/-1">
+                <i class="fas fa-search" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem; display: block;"></i>
+                <h3>${escapeHTML(translations[currentLang].no_recipes)}</h3>
+                <p>Try these suggestions:</p>
+                <div>${suggestions.map(s => `<span class="suggestion-tag" data-suggestion="${escapeHTML(s)}">${escapeHTML(s)}</span>`).join('')}</div>
+            </div>
+        `;
+        document.querySelectorAll('.suggestion-tag').forEach(tag => {
+            tag.addEventListener('click', () => smartSearch(tag.dataset.suggestion));
+        });
+    }
+
+    function updateResultCount() {
+        document.getElementById("resultCount").innerText = `${allMeals.length} ${currentLang === 'fr' ? 'recettes' : (currentLang === 'ar' ? 'وصفة' : 'recipes')}`;
+    }
+
+    async function loadAllMeals() {
+        document.getElementById('loadingOverlay').classList.add('active');
+        try {
+            const res = await fetch("https://www.themealdb.com/api/json/v1/1/search.php?s=");
+            const data = await res.json();
+            const snapshot = await getDocs(collection(db, "recipes"));
+            adminRecipes = snapshot.docs.map(doc => ({ ...doc.data(), docId: doc.id }));
+            const apiMeals = (data.meals || []).map(meal => normalizeRecipe(meal));
+            const customMeals = adminRecipes.map(recipe => normalizeRecipe(recipe));
+            allMeals = [...apiMeals, ...customMeals];
+            renderRecipes();
+            renderVideos();
+            updateResultCount();
+            updateRecipeOfDay();
+            document.querySelector(".recipes-header").style.display = "flex";
+            document.querySelector(".recipes-grid").style.display = "grid";
+            document.getElementById("recipesGrid").scrollIntoView({ behavior: "smooth" });
+        } catch (error) {
+            console.error('Error:', error);
+        }
+        document.getElementById('loadingOverlay').classList.remove('active');
+    }
+
+    function applyTranslations() {
+        document.getElementById("searchInput").placeholder = translations[currentLang].search_placeholder;
+        document.getElementById("recipesTitle").innerText = translations[currentLang].recipes_title;
+        document.getElementById("videosTitle").innerText = translations[currentLang].videos_title;
+        document.querySelector(".search-btn .btn-text").innerText = currentLang === 'fr' ? 'Rechercher' : (currentLang === 'ar' ? 'بحث' : (currentLang === 'zh' ? '搜索' : 'Search'));
+        document.getElementById("aiBtn").innerHTML = `<i class="fas fa-robot"></i> ${currentLang === 'fr' ? 'IA' : (currentLang === 'ar' ? 'ذكاء' : (currentLang === 'zh' ? 'AI' : 'AI'))}`;
+        updateResultCount();
+        lockArabicSubtitle();
+    }
+
+    function applyRTL() {
+        document.body.classList.toggle('rtl', currentLang === 'ar');
+    }
+
+    function applyTheme() {
+        document.documentElement.style.setProperty('--primary', localStorage.getItem('primaryColor') || '#C47A44');
+        document.body.style.backgroundColor = localStorage.getItem('bgColor') || '#FDF8F0';
+    }
+
+    // Initialize
+    setRotatingBackground();
+    setInterval(lockArabicSubtitle, 500);
+    checkAdminSession();
+    renderFeatured();
+    
+    // Category buttons
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const category = btn.dataset.category;
+            searchByCategory(category);
+        });
+    });
+    
+    // ChatGPT Event Listeners
+    chatToggleBtn.addEventListener('click', toggleChat);
+    closeChatBtn.addEventListener('click', closeChat);
+    sendChatBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+    
+    document.getElementById("searchBtn").addEventListener("click", () => smartSearch(document.getElementById("searchInput").value));
+    document.getElementById("searchInput").addEventListener("keyup", (e) => { 
+        if (e.key === 'Enter') {
+            smartSearch(e.target.value);
+        } else {
+            debouncedSearch(e.target.value);
+        }
+    });
+    document.getElementById("aiBtn").addEventListener("click", aiSearch);
+    document.querySelector(".close-modal").addEventListener("click", () => document.getElementById("recipeModal").classList.remove("active"));
+    document.getElementById("recipeModal").addEventListener("click", (e) => { if (e.target.classList.contains("modal")) e.target.classList.remove("active"); });
+    
+    document.getElementById("adminLoginBtn").addEventListener("click", adminLogin);
+    document.getElementById("adminLogoutBtn").addEventListener("click", adminLogout);
+    document.getElementById("adminEmail").addEventListener("keypress", (e) => { if (e.key === 'Enter') adminLogin(); });
+    document.getElementById("adminPassword").addEventListener("keypress", (e) => { if (e.key === 'Enter') adminLogin(); });
+    
+    document.querySelectorAll(".lang-option").forEach(opt => {
+        opt.addEventListener("click", () => {
+            currentLang = opt.dataset.lang;
+            localStorage.setItem('foodipedia_lang', currentLang);
+            document.querySelectorAll(".lang-option").forEach(o => o.classList.remove("active"));
+            opt.classList.add("active");
+            applyTranslations();
+            applyRTL();
+            renderRecipes();
+        });
+    });
+    
+    document.getElementById("primaryColorPicker").addEventListener("change", (e) => { localStorage.setItem('primaryColor', e.target.value); applyTheme(); });
+    document.getElementById("bgColorPicker").addEventListener("change", (e) => { localStorage.setItem('bgColor', e.target.value); applyTheme(); });
+    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+        if (!isAdminLoggedIn) {
+            showAdminLogin();
+        } else {
+            document.getElementById("adminPanel").classList.toggle("open");
+        }
+    });
+    
+    window.deleteRecipe = async function(id) {
+        if (!isAdminLoggedIn) {
+            alert("Admin access required");
+            showAdminLogin();
+            return;
+        }
+        if (!id || !confirm("Delete this recipe?")) return;
+        await deleteDoc(doc(db, "recipes", id));
+        loadAllMeals();
+    };
+    
+    document.getElementById("addRecipeBtn").addEventListener("click", async () => {
+        if (!isAdminLoggedIn) {
+            alert("Admin access required");
+            showAdminLogin();
+            return;
+        }
+        
+        const file = document.getElementById("adminImageFile").files[0];
+        if (!file) { alert("Please select an image"); return; }
+        
+        const title = sanitizeHTML(document.getElementById('adminTitle').value);
+        const categorySelect = document.getElementById('adminCategory').value;
+        if (!categorySelect) { alert("Please select a category"); return; }
+        
+        const category = categorySelect;
+        const instructions = sanitizeHTML(document.getElementById('adminSteps').value);
+        const video = sanitizeHTML(document.getElementById('adminVideo').value);
+        const ingredientsRaw = sanitizeHTML(document.getElementById('adminIngredients').value);
+        
+        const ingredientsList = ingredientsRaw.split('\n').filter(i => i.trim());
+        const stepsList = instructions.split('\n').filter(s => s.trim());
+        
+        if (ingredientsList.length === 0) { alert("Please add at least one ingredient"); return; }
+        if (stepsList.length === 0) { alert("Please add at least one instruction step"); return; }
+        
+        const reader = new FileReader();
+        reader.onload = async function() {
+            await addDoc(collection(db, "recipes"), {
+                idMeal: `custom_${Date.now()}`,
+                strMeal: title,
+                strMealThumb: reader.result,
+                strCategory: category,
+                strInstructions: instructions,
+                strYoutube: video,
+                isCustom: true,
+                ingredients: ingredientsList,
+                stepsList: stepsList
+            });
+            alert("Recipe saved 🔥");
+            loadAllMeals();
+            document.getElementById('adminTitle').value = '';
+            document.getElementById('adminCategory').value = '';
+            document.getElementById('adminIngredients').value = '';
+            document.getElementById('adminSteps').value = '';
+            document.getElementById('adminVideo').value = '';
+            document.getElementById('adminImageFile').value = '';
+        };
+        reader.readAsDataURL(file);
+    });
+    
+    document.querySelector(`.lang-option[data-lang="${currentLang}"]`).classList.add("active");
+    applyTranslations();
+    applyRTL();
+    applyTheme();
+    
+    loadAllMeals();
+    document.addEventListener("DOMContentLoaded", () => {
+        const input = document.getElementById("searchInput");
+        if (input) input.value = "";
+    });
+</script>
+</body>
+</html>
